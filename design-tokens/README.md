@@ -1,6 +1,6 @@
 # Design Tokens
 
-How I name design tokens, and which words I use for them. [`tokens.json`](tokens.json) is the set I start every project from: all the names, none of the values.
+How I name design tokens, and which words I use for them. [`tokens.json`](tokens.json) is the set to start a project from: all the names, none of the values.
 
 ## The principle
 
@@ -21,7 +21,7 @@ Category.Group.Name
 ```
 
 - **Category** is the kind of property: `Color`, `Typography`, `Spacing`, `Shape`, `Elevation`, `Motion`.
-- **Group** is one vocabulary within that category. It only exists when a category has more than one: `Color` has four, `Spacing` has two. `Shape` and `Elevation` have one each, so they have none. `Motion` is the exception. It has one, but `Duration` is already a group because easing would be the second.
+- **Group** is one vocabulary within that category. It only exists when a category has more than one: `Color` has four, `Spacing` has two. `Shape` and `Elevation` have one each, so they have none. `Motion` is the exception: `Duration` is its only vocabulary so far, and it is a group already.
 - **Name** is the purpose.
 
 Names are written in PascalCase. In CSS the path becomes a custom property in kebab-case:
@@ -36,7 +36,7 @@ Every group uses one kind of word, so the names within a group can be compared w
 
 | Group | Kind of word |
 | --- | --- |
-| `Color.Brand` | Rank in the brand identity |
+| `Color.Brand` | Role in the brand identity |
 | `Color.Surface` | Layer in the stacking order |
 | `Color.Text` | Role of the text |
 | `Color.Intent` | Message being conveyed |
@@ -68,6 +68,8 @@ Some words return in more than one category and mean the same thing each time. `
 | `Color.Intent.Cautionary` | Something that needs attention. |
 | `Color.Intent.Informative` | A neutral message. |
 
+`Color.Brand` is the exception to the principle: `Primary` and `Secondary` rank the brand colors instead of saying what they are for.
+
 ### Typography
 
 | Token | Use it for |
@@ -80,7 +82,7 @@ Some words return in more than one category and mean the same thing each time. `
 | `Typography.Size.Heading` | The heading of a section. |
 | `Typography.Size.Title` | The title of a page. |
 
-`Display` and `Text` are the typographic terms for the two kinds of typeface, which keeps them apart from the size names.
+`Display` and `Text` are common typographic terms, for a typeface made for large sizes and one made for reading. Using them keeps the typeface names apart from the size names.
 
 The size names describe the typical use, not the only one. A large number in a statistic may well use `Typography.Size.Title` without being a title.
 
@@ -153,6 +155,6 @@ From shortest to longest:
 
 `tokens.json` follows the shape of the Design Tokens Community Group format: every token has a `$type` and a `$value`.
 
-The values are placeholders, written the way CSS specifications write value types: `<color>`, `<length>`, `<shadow>`, `<time>`, `<font-family>`. That makes the file a template and not a working token file. Tooling that reads design tokens will reject it until the placeholders are replaced.
+The values are placeholders, written the way CSS specifications write value types: `<color>`, `<length>`, `<shadow>`, `<time>`, `<family-name>`. That makes the file a template and not a working token file: it is meant to be copied, not to be read by tooling.
 
 To use it, copy the file into a project and fill in the values.
