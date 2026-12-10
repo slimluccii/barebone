@@ -1,0 +1,4 @@
+:focus-visible {
+  outline: 2px dashed var(--color-brand-accent);
+  outline-offset: 4px;
+}
