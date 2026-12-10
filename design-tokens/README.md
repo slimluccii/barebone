@@ -20,8 +20,8 @@ A name that describes the purpose answers the question you have while building: 
 Category.Group.Name
 ```
 
-- **Category** is the kind of property: `Color`, `Typography`, `Spacing`, `Motion`.
-- **Group** is one vocabulary within that category. It only exists when a category has more than one: `Color` has four, `Spacing` has two. `Motion` is the exception. It has one, but `Duration` is already a group because easing would be the second.
+- **Category** is the kind of property: `Color`, `Typography`, `Spacing`, `Shape`, `Elevation`, `Motion`.
+- **Group** is one vocabulary within that category. It only exists when a category has more than one: `Color` has four, `Spacing` has two. `Shape` and `Elevation` have one each, so they have none. `Motion` is the exception. It has one, but `Duration` is already a group because easing would be the second.
 - **Name** is the purpose.
 
 Names are written in PascalCase. In CSS the path becomes a custom property in kebab-case:
@@ -44,7 +44,11 @@ Every group uses one kind of word, so the names within a group can be compared w
 | `Typography.Size` | Rank in the reading hierarchy |
 | `Spacing.Between` | How closely two things belong together |
 | `Spacing.Within` | Kind of thing the space is inside |
+| `Shape` | Kind of thing being rounded |
+| `Elevation` | Layer in the stacking order |
 | `Motion.Duration` | Reason the motion exists |
+
+Some words return in more than one category and mean the same thing each time. `Control` and `Surface` are kinds of thing, in `Spacing.Within` and in `Shape`. `Raised` and `Overlay` are layers, in `Color.Surface` and in `Elevation`.
 
 ### Color
 
@@ -103,6 +107,24 @@ The size names describe the typical use, not the only one. A large number in a s
 
 Each `Within` token is a single length. A control usually needs more space at its sides than above and below, and how to express that is still an open question.
 
+### Shape
+
+The corner radius of a thing:
+
+| Token | Use it for |
+| --- | --- |
+| `Shape.Control` | Buttons and form fields. |
+| `Shape.Surface` | Cards, dialogs and menus. |
+
+### Elevation
+
+The shadow that lifts a surface off the one below it:
+
+| Token | Use it for |
+| --- | --- |
+| `Elevation.Raised` | A surface that sits above the base, such as a card. |
+| `Elevation.Overlay` | A floating surface, such as a dialog or a menu. |
+
 ### Motion
 
 From shortest to longest:
@@ -131,6 +153,6 @@ From shortest to longest:
 
 `tokens.json` follows the shape of the Design Tokens Community Group format: every token has a `$type` and a `$value`.
 
-The values are placeholders, written the way CSS specifications write value types: `<color>`, `<length>`, `<time>`, `<font-family>`. That makes the file a template and not a working token file. Tooling that reads design tokens will reject it until the placeholders are replaced.
+The values are placeholders, written the way CSS specifications write value types: `<color>`, `<length>`, `<shadow>`, `<time>`, `<font-family>`. That makes the file a template and not a working token file. Tooling that reads design tokens will reject it until the placeholders are replaced.
 
 To use it, copy the file into a project and fill in the values.
