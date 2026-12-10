@@ -34,8 +34,8 @@ h6 {
   position: absolute;
   margin: -1px;
   padding: 0;
-  width: 1px;
-  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
   content: " (opens in new tab)";
   clip-path: inset(50%);
