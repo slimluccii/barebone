@@ -10,7 +10,7 @@ A token name says what the token is for, never what its value is or how strong i
 | --- | --- | --- |
 | `Color.Red` | `Color.Intent.Negative` | The red can change, the meaning does not. |
 | `Motion.Fast` | `Motion.Duration.Feedback` | "Fast" does not tell you when to use it. |
-| `Spacing.S` | `Spacing.Related` | A size only tells you the order, not the reason. |
+| `Spacing.S` | `Spacing.Between.Related` | A size only tells you the order, not the reason. |
 
 A name that describes the purpose answers the question you have while building: which one do I pick here?
 
@@ -21,7 +21,7 @@ Category.Group.Name
 ```
 
 - **Category** is the kind of property: `Color`, `Typography`, `Spacing`, `Motion`.
-- **Group** is one vocabulary within that category. It only exists when a category has more than one. `Color` has four, so it has groups. `Spacing` has one, so it has none.
+- **Group** is one vocabulary within that category. It only exists when a category has more than one: `Color` has four, `Spacing` has two. `Motion` is the exception. It has one, but `Duration` is already a group because easing would be the second.
 - **Name** is the purpose.
 
 Names are written in PascalCase. In CSS the path becomes a custom property in kebab-case:
@@ -42,7 +42,8 @@ Every group uses one kind of word, so the names within a group can be compared w
 | `Color.Intent` | Message being conveyed |
 | `Typography.Typeface` | What the typeface is made for |
 | `Typography.Size` | Rank in the reading hierarchy |
-| `Spacing` | How closely two things belong together |
+| `Spacing.Between` | How closely two things belong together |
+| `Spacing.Within` | Kind of thing the space is inside |
 | `Motion.Duration` | Reason the motion exists |
 
 ### Color
@@ -81,15 +82,26 @@ The size names describe the typical use, not the only one. A large number in a s
 
 ### Spacing
 
-From smallest to largest:
+`Between` is the space between two things, from smallest to largest:
 
 | Token | Use it between |
 | --- | --- |
-| `Spacing.Tight` | Parts of a single element, such as an icon and its label. |
-| `Spacing.Related` | Elements that belong directly together, such as a label and its field. |
-| `Spacing.Grouped` | Elements within the same group, such as the fields of a form. |
-| `Spacing.Separate` | Groups that stand on their own. |
-| `Spacing.Section` | Sections of a page. |
+| `Spacing.Between.Joined` | Parts of a single element, such as an icon and its label. |
+| `Spacing.Between.Related` | Elements that belong directly together, such as a label and its field. |
+| `Spacing.Between.Grouped` | Elements within the same group, such as the fields of a form. |
+| `Spacing.Between.Separate` | Groups that stand on their own. |
+| `Spacing.Between.Distinct` | Parts of a page that have nothing to do with each other. |
+
+`Within` is the space inside one thing:
+
+| Token | Use it inside |
+| --- | --- |
+| `Spacing.Within.Control` | A button or a form field. |
+| `Spacing.Within.Surface` | A card, a dialog or a menu. |
+| `Spacing.Within.Section` | A full-width band of a page, above and below its content. |
+| `Spacing.Within.Page` | The page itself, as its side margin. |
+
+Each `Within` token is a single length. A control usually needs more space at its sides than above and below, and how to express that is still an open question.
 
 ### Motion
 
