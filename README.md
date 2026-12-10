@@ -11,7 +11,7 @@ It is a reference, not a starter kit or a package. There is nothing to install a
 | [`css/reset.css`](css/reset.css) | Corrects browser defaults without adding taste: border-box sizing, no default margins, sensible media and form defaults. Uses no tokens. |
 | [`css/global.css`](css/global.css) | My own defaults per element: typography and the focus outline. May use tokens. |
 | [`css/utilities.css`](css/utilities.css) | Standalone classes, such as visually hiding an element. |
-| [`design-tokens/`](design-tokens/) | Naming conventions for design tokens, with an example `tokens.json`. Work in progress. |
+| [`design-tokens/`](design-tokens/) | Naming conventions for design tokens, with a `tokens.json` template to copy and fill in. |
 
 Plain vanilla JavaScript examples will follow.
 

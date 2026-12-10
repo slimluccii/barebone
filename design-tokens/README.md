@@ -1,0 +1,124 @@
+# Design Tokens
+
+How I name design tokens, and which words I use for them. [`tokens.json`](tokens.json) is the set I start every project from: all the names, none of the values.
+
+## The principle
+
+A token name says what the token is for, never what its value is or how strong it is.
+
+| Instead of | Use | Because |
+| --- | --- | --- |
+| `Color.Red` | `Color.Intent.Negative` | The red can change, the meaning does not. |
+| `Motion.Fast` | `Motion.Duration.Feedback` | "Fast" does not tell you when to use it. |
+| `Spacing.S` | `Spacing.Related` | A size only tells you the order, not the reason. |
+
+A name that describes the purpose answers the question you have while building: which one do I pick here?
+
+## Anatomy of a name
+
+```
+Category.Group.Name
+```
+
+- **Category** is the kind of property: `Color`, `Typography`, `Spacing`, `Motion`.
+- **Group** is one vocabulary within that category. It only exists when a category has more than one. `Color` has four, so it has groups. `Spacing` has one, so it has none.
+- **Name** is the purpose.
+
+Names are written in PascalCase. In CSS the path becomes a custom property in kebab-case:
+
+```
+Color.Brand.Accent  ->  --color-brand-accent
+```
+
+## The words
+
+Every group uses one kind of word, so the names within a group can be compared with each other.
+
+| Group | Kind of word |
+| --- | --- |
+| `Color.Brand` | Rank in the brand identity |
+| `Color.Surface` | Layer in the stacking order |
+| `Color.Text` | Role of the text |
+| `Color.Intent` | Message being conveyed |
+| `Typography.Typeface` | What the typeface is made for |
+| `Typography.Size` | Rank in the reading hierarchy |
+| `Spacing` | How closely two things belong together |
+| `Motion.Duration` | Reason the motion exists |
+
+### Color
+
+| Token | Use it for |
+| --- | --- |
+| `Color.Brand.Primary` | The main brand color. |
+| `Color.Brand.Secondary` | The second brand color. |
+| `Color.Brand.Accent` | Making something stand out. |
+| `Color.Surface.Canvas` | The background of the page. |
+| `Color.Surface.Base` | The default surface, such as a section. |
+| `Color.Surface.Raised` | A surface that sits above the base, such as a card. |
+| `Color.Surface.Overlay` | A floating surface, such as a dialog or a menu. |
+| `Color.Text.Default` | Body text and headings. |
+| `Color.Text.Supporting` | Captions, help text and metadata. |
+| `Color.Intent.Negative` | An error, or a destructive action. |
+| `Color.Intent.Positive` | Something that succeeded. |
+| `Color.Intent.Cautionary` | Something that needs attention. |
+| `Color.Intent.Informative` | A neutral message. |
+
+### Typography
+
+| Token | Use it for |
+| --- | --- |
+| `Typography.Typeface.Display` | Large, short text such as headings. |
+| `Typography.Typeface.Text` | Long-form reading. |
+| `Typography.Size.Caption` | Text that supports something else, such as a caption. |
+| `Typography.Size.Body` | Running text. |
+| `Typography.Size.Subheading` | A heading within a section. |
+| `Typography.Size.Heading` | The heading of a section. |
+| `Typography.Size.Title` | The title of a page. |
+
+`Display` and `Text` are the typographic terms for the two kinds of typeface, which keeps them apart from the size names.
+
+The size names describe the typical use, not the only one. A large number in a statistic may well use `Typography.Size.Title` without being a title.
+
+### Spacing
+
+From smallest to largest:
+
+| Token | Use it between |
+| --- | --- |
+| `Spacing.Tight` | Parts of a single element, such as an icon and its label. |
+| `Spacing.Related` | Elements that belong directly together, such as a label and its field. |
+| `Spacing.Grouped` | Elements within the same group, such as the fields of a form. |
+| `Spacing.Separate` | Groups that stand on their own. |
+| `Spacing.Section` | Sections of a page. |
+
+### Motion
+
+From shortest to longest:
+
+| Token | Use it for |
+| --- | --- |
+| `Motion.Duration.Feedback` | A response to direct input, such as hover or press. |
+| `Motion.Duration.Transition` | An element changing state, such as a menu opening. |
+| `Motion.Duration.Emphasis` | Motion that is meant to draw attention. |
+
+## Adding a token
+
+- **Within an existing group**, use the same kind of word as the names that are already there.
+- **A new group** only when a category gets a second vocabulary. Adding easing to `Motion` is one, a third duration is not.
+- **A new category** only for a new kind of property.
+- **Refer to an existing token** instead of repeating its value: `{Color.Brand.Primary}`.
+- **If the only name you can find is a size or a strength**, it is probably not a token. See below.
+
+## What is deliberately not a token
+
+- **Opacity.** It is almost always a way to derive a color, and then the meaning belongs to that color: supporting text is a text color, not text at 75%.
+- **Hover and active colors.** "Slightly darker on hover" is one rule for every color, not a decision per color. Derive it in CSS, for example with `color-mix()`.
+- **Scales.** How a project arrives at its sizes, with a fluid scale or by hand, is not part of the naming.
+
+## The file
+
+`tokens.json` follows the shape of the Design Tokens Community Group format: every token has a `$type` and a `$value`.
+
+The values are placeholders, written the way CSS specifications write value types: `<color>`, `<length>`, `<time>`, `<font-family>`. That makes the file a template and not a working token file. Tooling that reads design tokens will reject it until the placeholders are replaced.
+
+To use it, copy the file into a project and fill in the values.
