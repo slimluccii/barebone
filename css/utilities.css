@@ -1,5 +1,5 @@
-.sr-only,
-.kb-only:not(:focus) {
+.visually-hidden,
+.visually-hidden-until-focused:not(:focus) {
   position: absolute;
   margin: -1px;
   padding: 0;
