@@ -142,7 +142,7 @@ From shortest to longest:
 - **Within an existing group**, use the same kind of word as the names that are already there.
 - **A new group** only when a category gets a second vocabulary. Adding easing to `Motion` is one, a third duration is not.
 - **A new category** only for a new kind of property.
-- **Refer to an existing token** instead of repeating its value: `{Color.Brand.Primary}`.
+- **Refer to an existing token** instead of repeating its value, by putting its path between braces in `$value`: `"$value": "{Color.Brand.Primary}"`.
 - **If the only name you can find is a size or a strength**, it is probably not a token. See below.
 
 ## What is deliberately not a token
@@ -158,3 +158,5 @@ From shortest to longest:
 The values are placeholders, written the way CSS specifications write value types: `<color>`, `<length>`, `<shadow>`, `<time>`, `<family-name>`. That makes the file a template and not a working token file: it is meant to be copied, not to be read by tooling.
 
 To use it, copy the file into a project and fill in the values.
+
+Filling in CSS values such as `#ff0000` is enough to use the names in CSS. It does not make the file valid for the format: there a color, for example, is an object and not a string. See the [specification](https://www.designtokens.org/tr/2025.10/format/) when the file has to be read by tooling.
