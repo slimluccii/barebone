@@ -16,7 +16,6 @@
 
 body {
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
   font-optical-sizing: auto;
 }
 
@@ -47,21 +46,7 @@ h3,
 h4,
 h5,
 h6 {
-  hanging-punctuation: first last;
   overflow-wrap: break-word;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  text-wrap: balance;
 }
 
 abbr {

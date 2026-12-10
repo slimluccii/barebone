@@ -8,16 +8,16 @@ It is a reference, not a starter kit or a package. There is nothing to install a
 
 | Path | What it is |
 | --- | --- |
-| [`css/reset.css`](css/reset.css) | A small reset: border-box sizing, no default margins, sensible media and form defaults, and nicer text wrapping. |
-| [`css/global.css`](css/global.css) | Base styles that build on the reset. Work in progress. |
-| [`css/a11y.css`](css/a11y.css) | Accessibility helpers. Work in progress. |
+| [`css/reset.css`](css/reset.css) | Corrects browser defaults without adding taste: border-box sizing, no default margins, sensible media and form defaults. Uses no tokens. |
+| [`css/global.css`](css/global.css) | My own defaults per element: typography and the focus outline. May use tokens. |
+| [`css/utilities.css`](css/utilities.css) | Standalone classes, such as visually hiding an element. |
 | [`design-tokens/`](design-tokens/) | Naming conventions for design tokens, with an example `tokens.json`. Work in progress. |
 
 Plain vanilla JavaScript examples will follow.
 
 ## Usage
 
-Copy what you need into your project and adjust it. The files do not depend on each other, apart from `global.css` assuming `reset.css` is loaded first.
+Copy what you need into your project and adjust it. The files do not depend on each other, apart from `global.css`: it assumes `reset.css` is loaded first and it reads the `--color-brand-accent` custom property for the focus outline.
 
 ## License
 
